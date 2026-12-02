@@ -183,7 +183,7 @@ done
 # Sibling packages that depend on other sibling packages.
 # Format: "sibling-dir:dep1,dep2,..."
 SIBLING_PACKAGES=(
-    "fiduswriter-bibliography-manager-ts:fwtoolkit"
+    "fiduswriter-bibliography-manager-ts:@fiduswriter/document,fwtoolkit"
     "fiduswriter-books-ts:@fiduswriter/document,fwtoolkit"
     "fiduswriter-dav-ts:@fiduswriter/books,@fiduswriter/document,@fiduswriter/editor,@fiduswriter/image-manager,fwtoolkit"
     "fiduswriter-desktop:@fiduswriter/bibliography-manager,@fiduswriter/books,@fiduswriter/dav,@fiduswriter/document,@fiduswriter/document-template-editor,@fiduswriter/editor,@fiduswriter/frontend,@fiduswriter/image-manager,fwtoolkit"

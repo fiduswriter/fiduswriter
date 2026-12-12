@@ -1,0 +1,30 @@
+Origin: Fidus Writer
+Label: Fidus Writer
+Suite: stable
+Codename: stable
+Version: 1.0
+Date: Sat, 12 Dec 2026 16:40:54 UTC
+Architectures: amd64 arm64
+Components: main
+Description: Fidus Writer APT repository
+MD5Sum:
+ c604e7ea8f61d9fdf5da0e286cc6bc46 3567 main/binary-amd64/Packages
+ cb1d891978bda211374760c6f9bd2750 1663 main/binary-amd64/Packages.gz
+ ddbf96606d4feb912bc45430753f38ec 147 main/binary-amd64/Release
+ 999194c5e86d158c1008f9b9a8c1851d 3567 main/binary-arm64/Packages
+ b1641be3e5b536dbcb3f8e3593d453bf 1664 main/binary-arm64/Packages.gz
+ d14f450e2fbfb75fd33aced59fffcb51 147 main/binary-arm64/Release
+SHA1:
+ eebb40ef91998284a1c538cde1f5febe8575a2e1 3567 main/binary-amd64/Packages
+ aaf9fc23499ee70c34affdeaf7ebc87fb960f3cd 1663 main/binary-amd64/Packages.gz
+ dea92890f1d01ee12a1f4b9a79f9304423437399 147 main/binary-amd64/Release
+ 9b20a9440b68d0874a1cef195a07987ebf061870 3567 main/binary-arm64/Packages
+ 1f4cab05eb7021c32833d2740c019428219882f4 1664 main/binary-arm64/Packages.gz
+ fa08bc790e113179256c6f4d603ad9964b070c22 147 main/binary-arm64/Release
+SHA256:
+ ff65cfc9cadd2afde04115d694b2d7c443ce17bcaa6766de8aa4c8e0db5d2254 3567 main/binary-amd64/Packages
+ db29ea3e2578a7fb90f77ed1ff5560e9ed66f00a31f6be5a4f06449bea6723c4 1663 main/binary-amd64/Packages.gz
+ 27cc0987f207e3394d2ecbd3f27ad9a963b57fd249572caab75fa816d358009f 147 main/binary-amd64/Release
+ 967b2aeb61833ca54afd8dab6ad68566a5e0193f6f23da39a6695a42bd3f0ce7 3567 main/binary-arm64/Packages
+ 68c55cc9c8a836eb092e2acc2a7aa9b370bd73436ba406e9ee0d5ee7c0f0d352 1664 main/binary-arm64/Packages.gz
+ e329cf31c76f5a409e63cd245f376851d63a575bb7da89eff0d9d1294fe5f6f3 147 main/binary-arm64/Release

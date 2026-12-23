@@ -1,0 +1,90 @@
+name: Snap
+
+on:
+    push:
+        tags:
+            - '*'
+    workflow_dispatch:
+        inputs:
+            channels:
+                description: 'Comma-separated Snap Store channels to release to'
+                required: false
+                default: 'edge'
+
+env:
+    # Opt into Node.js 24 early for JavaScript-based actions.
+    FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    BACKEND_REPO: fiduswriter-server-backend
+
+jobs:
+    build-snap:
+        name: Build Snap (${{ matrix.arch }})
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - arch: amd64
+                      runs-on: ubuntu-24.04
+                    - arch: arm64
+                      runs-on: ubuntu-24.04-arm
+        runs-on: ${{ matrix.runs-on }}
+        env:
+            SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
+            # The snap is built from the backend repository. On a release tag,
+            # build that exact backend tag when it exists (falling back to
+            # main), matching the Debian/RPM/PyPI release jobs.
+            - name: Select backend revision
+              shell: bash
+              run: |
+                  if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+                    TAG="${GITHUB_REF_NAME}"
+                    if git ls-remote --exit-code --tags "https://github.com/fiduswriter/${BACKEND_REPO}.git" "refs/tags/${TAG}" >/dev/null 2>&1; then
+                      sed -i "s|^        source-branch: main$|        source-tag: ${TAG}|" snap/snapcraft.yaml
+                      grep -q "^        source-tag: ${TAG}$" snap/snapcraft.yaml
+                      echo "Building snap from backend tag ${TAG}"
+                    else
+                      echo "Backend repository has no tag ${TAG}; using main branch."
+                    fi
+                  fi
+
+            - name: Build snap
+              id: build
+              uses: snapcore/action-build@v1
+              env:
+                  CRAFT_BUILD_ENVIRONMENT_MEMORY: 8G
+
+            - name: Determine channel
+              id: channels
+              run: |
+                  if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+                    echo "channels=${{ inputs.channels }}" >> "$GITHUB_OUTPUT"
+                  elif [[ "${GITHUB_REF_NAME}" =~ (alpha|beta|rc|RC|dev) ]]; then
+                    # Pre-release tags go to edge so stable users are not
+                    # upgraded to an alpha/beta/rc build.
+                    echo "channels=edge" >> "$GITHUB_OUTPUT"
+                  else
+                    echo "channels=stable,candidate,beta" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Upload snap artifact
+              uses: actions/upload-artifact@v7
+              with:
+                  name: snap-${{ matrix.arch }}
+                  path: ${{ steps.build.outputs.snap }}
+                  retention-days: 30
+
+            - name: Publish snap to the Snap Store
+              if: ${{ env.SNAPCRAFT_STORE_CREDENTIALS != '' }}
+              uses: snapcore/action-publish@v1
+              with:
+                  snap: ${{ steps.build.outputs.snap }}
+                  release: ${{ steps.channels.outputs.channels }}
+
+            - name: Warn if Snap Store credentials are missing
+              if: ${{ env.SNAPCRAFT_STORE_CREDENTIALS == '' }}
+              run: |
+                  echo "::warning::SNAPCRAFT_STORE_CREDENTIALS secret is not configured; the snap was built but not published."

@@ -19,7 +19,7 @@ packages, and the release/propagation workflow.
 |------|---------|
 | `debian/`, `build-deb.sh` | Debian packaging (builds from the backend repo) |
 | `rpm/`, `build-rpm.sh` | RPM packaging (builds from the backend repo) |
-| `snap/`, `build_clean.sh` | Snap packaging (builds from the backend repo) |
+| `snap/`, `src/`, `build_clean.sh` | Snap packaging (builds from the backend repo; built/published by `.github/workflows/snap.yml`) |
 | `docker/` | Docker image build + compose |
 | `desktop/` | **Desktop application** packaging: Linux AppImage/deb + `.desktop` entry, macOS `.dmg` (+ sign/notarize), Windows Inno Setup script |
 | `docs/` | User + developer documentation, plans |
@@ -55,9 +55,22 @@ Notes:
 - `desktop/` deb and rpm packages should `Depends: fiduswriter-file-types` for
   the MIME definitions and icons; the `.desktop` entry here provides the
   executable.
-- Snap packaging (`snap/`) is **currently stale**: `snapcraft.yaml` references
-  `src/fiduswriter/`, `src/npm/` and `src/mysql/`, which do not exist in this
-  repository. It is not built by CI. Do not use it as a template.
+- Snap packaging lives in `snap/snapcraft.yaml` plus the snap-only files under
+  `src/` (`src/fiduswriter/`, `src/hooks/`, `src/migrations/`, `src/mysql/`,
+  `src/logrotate/`, `src/npm/`, `src/common/`, `src/fiduswriter-patches/`).
+  It builds the backend from `fiduswriter-server-backend` (on a tag, CI picks
+  the matching backend tag when it exists, otherwise `main`).
+- The 5.0 snap no longer bundles the Java LanguageTool server; spell/grammar
+  checking is client-side via LingoTweaker. Existing 4.1.x installations have
+  `languagetool` entries and `LT_PORT`/`LT_URL` settings in their
+  `configuration.py`; snap upgrade migrations run from `src/migrations/` in
+  `post-refresh` and `src/migrations/migrations/5.0.0/` removes those entries.
+- Snap snapshots are built and published to the Snap Store by
+  `.github/workflows/snap.yml`: amd64 and arm64 are built on GitHub runners.
+  Pre-release tags (`alpha`, `beta`, `rc`, `dev`) go to `edge`; stable tags go
+  to `stable,candidate,beta`. Publishing requires the
+  `SNAPCRAFT_STORE_CREDENTIALS` repository secret (the output of
+  `snapcraft export-login --snaps=fiduswriter --acls=package_access,package_push,package_update,package_release`).
 
 ## Build / test commands
 
@@ -69,8 +82,10 @@ Notes:
 - **RPM build**: `./build-rpm.sh` (same pattern, artifacts in `rpm-build/`).
 - **Docker build**: `cd docker && make build` (the `Dockerfile` clones the
   backend repo at build time).
-- **Snap build**: `snapcraft` from the `snap/` directory (the
-  `snapcraft.yaml` fetches the backend repo).
+- **Snap build**: `./build_clean.sh` from the repository root (or
+  `snapcraft pack --destructive-mode` / `snapcraft` with LXD). The
+  `snapcraft.yaml` fetches the backend repo; `snapcore/action-build` is what
+  CI uses.
 - **Desktop build**: `./desktop/linux/build-linux.sh` (Linux),
   `./desktop/macos/build-macos.sh [--sign]` (macOS),
   `iscc desktop\windows\fiduswriter-desktop.iss` (Windows). Artifacts land in

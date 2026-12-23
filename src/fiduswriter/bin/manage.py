@@ -10,6 +10,11 @@ if __name__ == "__main__":
     if os.getuid() != 0:
         print("This script must be run by root")
         sys.exit()
+    # Change to a directory accessible within snap confinement
+    # to prevent subprocesses (e.g. find) from failing to restore
+    # their initial working directory.
+    if SNAP_DATA:
+        os.chdir(SNAP_DATA)
     call(
         [f"{SNAP}/bin/fiduswriter"]
         + sys.argv[1:]

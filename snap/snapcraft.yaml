@@ -5,8 +5,8 @@ summary: "An academic collaborative word processor"
 description: "Fidus Writer is an online collaborative editor especially made for academics who need to use citations and/or formulas. The editor focuses on the content rather than the layout, so that with the same text, you can later on publish it in multiple ways: On a website, as a printed book, or as an ebook. In each case, you can choose from a number of layouts that are adequate for the medium of choice."
 license: AGPL-3.0
 website: https://www.fiduswriter.org/
-source-code: https://github.com/fiduswriter/fiduswriter-server-backend
-issues: https://github.com/fiduswriter/fiduswriter-server-backend/issues
+source-code: https://github.com/fiduswriter/fiduswriter
+issues: https://github.com/fiduswriter/fiduswriter/issues
 contact: https://www.fiduswriter.org/help-us/
 donation: https://www.fiduswriter.org/donate/
 base: core24
@@ -96,9 +96,13 @@ parts:
         override-pull: |
             craftctl default
             git apply $CRAFT_PROJECT_DIR/src/fiduswriter-patches/fiduswriter-set-defaults.patch
-            craftctl set version="$(cat fiduswriter/version.txt)"
+            # The adopted version can only be set once per build instance;
+            # skip on resumed builds where it is already set.
+            if [ -z "${CRAFT_PROJECT_VERSION:-}" ]; then
+                craftctl set version="$(cat fiduswriter/version.txt)"
+            fi
         python-packages:
-            - .[books,citation-api-import,ojs,phplist,gitrepo-export,payment-paddle,website,pandoc]
+            - .[citation-api-import,ojs,phplist,gitrepo-export,payment-paddle,website,pandoc]
             - django-otp
             - qrcode
             - wheel

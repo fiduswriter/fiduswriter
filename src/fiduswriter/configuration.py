@@ -13,9 +13,11 @@
 # PORTS = [4386]
 
 # ProseMirror backend used by the document WebSocket consumer.
-# "python" - pure-Python prosemirror package (default).
-# "rust"   - prosemirror-rs Rust extension (requires `pip install prosemirror-rs`). EXPERIMENTAL
-# PROSEMIRROR_BACKEND = "python"
+# "auto"   - use the Rust engine (prosemirror-rs) when it is installed, the
+#            pure-Python engine otherwise (default).
+# "rust"   - always use the Rust engine (requires `pip install prosemirror-rs`).
+# "python" - always use the pure-Python engine. Deprecated, will be removed in 6.0.
+# PROSEMIRROR_BACKEND = "auto"
 
 # Allow the server to listen to all network interfaces (0.0.0.0) instead of just localhost
 # SECURITY WARNING: Setting this to True in production environments could expose your server
@@ -128,17 +130,9 @@ INSTALLED_APPS = [
 # }
 #
 # 2FA settings
-# INSTALLED_APPS += [
-#    'django_otp',
-#    'django_otp.plugins.otp_totp',
-#    'two_factor_authentication.FidusConfig',
-# ]
-# MIDDLEWARE = [
-#   'django.contrib.auth.middleware.AuthenticationMiddleware',
-#   'django_otp.middleware.OTPMiddleware'
-# ]
+# Two-factor authentication is enabled by default. To disable it, add
+# 'django_otp' to REMOVED_APPS above.
 # OTP_TOTP_ISSUER = 'Fidus Writer' # Add your own organization here
-# REMOVED_APPS = ['django.contrib.admin']
 
 # PHPList settings
 # PHPLIST_BASE_URL # The URL of your PHPList installation

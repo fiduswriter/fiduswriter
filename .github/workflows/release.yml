@@ -1008,6 +1008,20 @@ jobs:
 
                       Download and install the RPM for your architecture from the assets below.
 
+                      ### Snap (Ubuntu)
+
+                      Install from the Snap Store:
+
+                      ```bash
+                      sudo snap install fiduswriter
+                      ```
+
+                      Pre-release builds are published to the `edge` channel:
+
+                      ```bash
+                      sudo snap install fiduswriter --channel=edge
+                      ```
+
                       ### System Packages
 
                       - **Debian/Ubuntu**: `fiduswriter-server_*_amd64.deb` (or `*_arm64.deb`) plus `fiduswriter-server-nodejs_*_amd64.deb` on older distributions

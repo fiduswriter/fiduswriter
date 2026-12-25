@@ -102,7 +102,7 @@ parts:
                 craftctl set version="$(cat fiduswriter/version.txt)"
             fi
         python-packages:
-            - .[citation-api-import,ojs,phplist,gitrepo-export,payment-paddle,website,pandoc]
+            - .[citation-api-import,ojs,phplist,gitrepo-export,payment-paddle,website,pandoc,llm]
             - django-otp
             - qrcode
             - wheel

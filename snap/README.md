@@ -50,3 +50,7 @@ longer includes the Java LanguageTool server or its systemd app. Existing
 4.1.x installations are migrated by `src/migrations/migrations/5.0.0/`, which
 removes the obsolete `languagetool` app and `LT_PORT`/`LT_URL` settings from
 `configuration.py` before the new version starts.
+
+Since 5.0.1 the snap bundles the 5.0 plugin releases and the `llm` plugin
+(migrations in `src/migrations/migrations/5.0.1/` enable `llm` and remove
+legacy `phplist` symlinks that shadow the packaged app).

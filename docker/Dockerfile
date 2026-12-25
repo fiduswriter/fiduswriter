@@ -85,7 +85,7 @@ RUN git clone --depth 1 --branch ${FIDUSWRITER_BACKEND_BRANCH} \
     && rm -rf /src/.git
 
 RUN venv/bin/pip install --upgrade setuptools pip wheel \
-    && venv/bin/pip install /src[books,citation-api-import,languagetool,ojs,pandoc,gitrepo-export,phplist,payment-paddle,website]
+    && venv/bin/pip install /src[citation-api-import,ojs,pandoc,gitrepo-export,phplist,payment-paddle,website,llm]
 
 COPY docker/start-fiduswriter.sh /etc/start-fiduswriter.sh
 RUN chmod +x /etc/start-fiduswriter.sh

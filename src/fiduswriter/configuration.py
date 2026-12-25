@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     "book",
     "citation_api_import",
     "pandoc",
+    "llm",
     # "ojs",
     # "phplist",
     # "gitrepo_export",

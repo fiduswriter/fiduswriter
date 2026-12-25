@@ -1,5 +1,11 @@
-# Read version from the main project's version.txt (one level up, in fiduswriter/)
-VERSION := $(shell cat ../fiduswriter/version.txt | tr -d '[:space:]')
+# Read version from the backend repo's version.txt (sibling checkout of
+# fiduswriter-server-backend, or FIDUSWRITER_BACKEND_DIR).
+BACKEND_DIR ?= $(abspath $(CURDIR)/../fiduswriter-server-backend)
+ifeq ($(shell test -d $(BACKEND_DIR) && echo yes),yes)
+VERSION := $(shell cat $(BACKEND_DIR)/fiduswriter/version.txt | tr -d '[:space:]')
+else
+VERSION := $(shell curl -fsSL https://raw.githubusercontent.com/fiduswriter/fiduswriter-server-backend/main/fiduswriter/version.txt | tr -d '[:space:]')
+endif
 
 .PHONY: help build up down logs shell superuser
 
@@ -8,6 +14,11 @@ help: ## Show this help message
 
 build: ## Build the Docker image (version read from version.txt automatically)
 	docker compose build --build-arg FIDUSWRITER_VERSION=$(VERSION)
+
+build-multiarch: ## Build and push the image for x86_64 and ARM (requires buildx and registry login)
+	docker buildx build --platform linux/amd64,linux/arm64 \
+		--build-arg FIDUSWRITER_VERSION=$(VERSION) \
+		-t fiduswriter/fiduswriter:$(VERSION) -f Dockerfile .. --push
 
 up: ## Start the container in the background
 	mkdir -p volumes/data

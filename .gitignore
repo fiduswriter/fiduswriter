@@ -1,4 +1,5 @@
 /dist/
+/docs/plans/
 /fiduswriter.egg-info/
 __pycache__/
 *.py[cod]
@@ -26,6 +27,10 @@ build
 /parts/
 /venv/
 /fiduswriter/venv/
+
+# Local checkout used by build-deb.sh/build-rpm.sh (FIDUSWRITER_BACKEND_DIR).
+# Never commit this: CI clones its own copy at the release tag.
+/fiduswriter-server-backend/
 
 # Python build cache for Debian packaging
 /.python-build-cache/
@@ -66,7 +71,6 @@ debian/*-stamp
 /fiduswriter/testdb.sqlite3-journal
 /fiduswriter/.transpile/
 /fiduswriter/media/
-/fiduswriter/app-data/
 /fiduswriter/screenshots/
 /fiduswriter/media.backup/
 /fiduswriter/static-collected/
@@ -75,6 +79,7 @@ debian/*-stamp
 /fiduswriter/book
 /fiduswriter/citation_api_import
 /fiduswriter/languagetool
+/fiduswriter/llm
 /fiduswriter/npm_mjs
 /fiduswriter/ojs
 /fiduswriter/pandoc
@@ -95,3 +100,5 @@ debian/*-stamp
 screenshots/
 # Generated from debian/changelog.in by build-deb.sh
 debian/changelog
+node_modules/
+rpm-build/

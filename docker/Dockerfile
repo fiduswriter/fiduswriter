@@ -53,18 +53,11 @@ RUN apt-get update \
         software-properties-common \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python 3.14.5 from deadsnakes PPA
-RUN add-apt-repository ppa:deadsnakes/ppa -y \
-    && apt-get update \
-    && DEBIAN_FRONTEND=noninteractive apt-get install -y \
-        python3.14 \
-        python3.14-venv \
-        python3.14-dev \
-    && rm -rf /var/lib/apt/lists/*
-
-# Set Python 3.14 as the default python3
-RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.14 1 \
-    && update-alternatives --set python3 /usr/bin/python3.14
+# Install Python 3.14 through uv. Unlike the deadsnakes PPA (x86_64 only),
+# uv's standalone Python builds are available for aarch64 as well, so the
+# image builds for both x86_64 and ARM NAS models.
+RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh \
+    && uv python install 3.14
 
 # Install Node.js 24.x
 RUN curl -sL https://deb.nodesource.com/setup_24.x | bash \
@@ -80,11 +73,16 @@ RUN chown -R ${EXECUTING_USER}:${EXECUTING_GROUP} /data
 RUN chmod -R 755 /data
 
 # Create virtual environment with the right permissions
-RUN python3 -m venv venv
+RUN uv venv --seed --python 3.14 venv
 RUN chown -R ${EXECUTING_USER}:${EXECUTING_GROUP} /fiduswriter
 
 # Copy source and install from local path
-COPY --chown=${EXECUTING_USER}:${EXECUTING_GROUP} . /src
+# The Python/Django source now lives in the fiduswriter-server-backend
+# repository; clone it here at build time (this repo only holds packaging).
+ARG FIDUSWRITER_BACKEND_BRANCH=main
+RUN git clone --depth 1 --branch ${FIDUSWRITER_BACKEND_BRANCH} \
+        https://github.com/fiduswriter/fiduswriter-server-backend.git /src \
+    && rm -rf /src/.git
 
 RUN venv/bin/pip install --upgrade setuptools pip wheel \
     && venv/bin/pip install /src[books,citation-api-import,languagetool,ojs,pandoc,gitrepo-export,phplist,payment-paddle,website]

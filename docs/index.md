@@ -30,6 +30,7 @@ Configure and customize your Fidus Writer installation:
 - Branding - Add your organization's logo and styling
 - Load Balancer - Set up load balancing for production
 - Advanced Configuration - Environment variables and Django settings
+- Rust Components - The Rust parts of Fidus Writer and how to run without them
 
 ### Development
 
@@ -43,6 +44,7 @@ Resources for contributors and plugin developers:
 - Plugin Development - Create custom plugins
 - Software Structure - Understanding the architecture
 - Testing Guide - Running and writing tests
+- [Upgrade Guides](development/README.md#for-plugin-developers) - Migrate existing plugins to newer Fidus Writer versions
 
 ## 🎯 Common Tasks
 

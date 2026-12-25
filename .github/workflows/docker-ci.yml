@@ -6,19 +6,11 @@ on:
       - main
     paths:
       - 'docker/**'
-      - 'fiduswriter/**'
-      - 'pyproject.toml'
-      - 'setup.py'
-      - 'setup.cfg'
   pull_request:
     branches:
       - main
     paths:
       - 'docker/**'
-      - 'fiduswriter/**'
-      - 'pyproject.toml'
-      - 'setup.py'
-      - 'setup.cfg'
   workflow_dispatch:
 
 jobs:
@@ -30,22 +22,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Determine version
         id: version
         run: |
-          VERSION=$(tr -d '[:space:]' < fiduswriter/version.txt)
+          VERSION=$(curl -fsSL https://raw.githubusercontent.com/fiduswriter/fiduswriter-server-backend/main/fiduswriter/version.txt | tr -d '[:space:]')
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Build image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./docker/Dockerfile

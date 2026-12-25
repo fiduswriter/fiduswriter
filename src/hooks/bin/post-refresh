@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+import os
+import sys
+import shutil
+import subprocess
+from subprocess import check_output
+
+SNAP = os.environ.get("SNAP")
+SNAP_DATA = os.environ.get("SNAP_DATA")
+TRANSPILE_DIR = f"{SNAP_DATA}/.transpile"
+
+# Fix: due to https://bugs.launchpad.net/snapcraft/+bug/1824255
+# we need to set the paths here.
+
+MULTI_ARCH_PATHS = {
+    "x86_64": "x86_64-linux-gnu",
+    "arm": "arm-linux-gnueabihf",
+    "aarch64": "aarch64-linux-gnu",
+}
+os.environ["PATH"] = (
+    f"{SNAP}/usr/sbin"
+    + f":{SNAP}/usr/bin"
+    + f":{SNAP}/sbin"
+    + f":{SNAP}/bin"
+    + ":{}".format(os.environ["PATH"])
+)
+
+LD_LIBRARY_PATH = (
+    "{}".format(os.environ.get("SNAP_LIBRARY_PATH"))
+    + f":{SNAP}/lib"
+    + f":{SNAP}/usr/lib"
+)
+arch = check_output(["arch"]).strip().decode("utf-8")
+if arch in MULTI_ARCH_PATHS:
+    LD_LIBRARY_PATH += (
+        f":{SNAP}/lib/{MULTI_ARCH_PATHS[arch]}"
+        + f":{SNAP}/usr/lib/{MULTI_ARCH_PATHS[arch]}"
+    )
+os.environ["LD_LIBRARY_PATH"] = LD_LIBRARY_PATH
+os.environ["PYTHONPATH"] = f"{SNAP}/lib/python3.14/site-packages"
+
+# end fix
+
+# Delete any old transpile dir if there is one.
+if os.path.isdir(TRANSPILE_DIR):
+    shutil.rmtree(TRANSPILE_DIR)
+    while os.path.exists(TRANSPILE_DIR):  # Wait until the folder is gone
+        pass
+
+try:
+    subprocess.check_output(
+        [
+            f"{SNAP}/bin/run-snap-migrations",
+        ],
+        stderr=subprocess.STDOUT,
+    )
+except subprocess.CalledProcessError as e:
+    print(e.output)
+    sys.exit(1)

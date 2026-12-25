@@ -46,7 +46,6 @@ dependencies bundled, making it self-contained and working on different
 versions of RHEL-compatible distributions without requiring a modern system Python.
 .
 This package includes all optional modules:
-  * fiduswriter-books - Book document type support
   * fiduswriter-citation-api-import - Import citations from external APIs
   * fiduswriter-languagetool - Grammar and spell checking
   * fiduswriter-ojs - Open Journal Systems integration
@@ -108,7 +107,11 @@ LD_LIBRARY_PATH=$PYTHON_BUILDLIB:$LD_LIBRARY_PATH $PYTHON_BIN -m pip install --n
 LD_LIBRARY_PATH=$PYTHON_BUILDLIB:$LD_LIBRARY_PATH $PYTHON_BIN -m pip install --no-cache-dir psycopg2-binary mysqlclient
 
 # Install all optional dependencies (plugins)
-PLUGIN_PKGS=$(grep '"fiduswriter-' pyproject.toml | sed 's/.*"\(fiduswriter-[^"]*\)".*/\1/' | tr -d ' ' | tr '\n' ' ')
+# The vivliostyle extra is deliberately left out, mirroring debian/rules: the
+# RPM keeps the default paginate-for-print print engine, and users who want
+# the AGPL licensed vivliostyle-print engine can pip install
+# fiduswriter-vivliostyle into their virtualenv themselves.
+PLUGIN_PKGS=$(grep '"fiduswriter-' pyproject.toml | grep -v 'fiduswriter-vivliostyle' | sed 's/.*"\(fiduswriter-[^"]*\)".*/\1/' | tr -d ' ' | tr '\n' ' ')
 LD_LIBRARY_PATH=$PYTHON_BUILDLIB:$LD_LIBRARY_PATH $PYTHON_BIN -m pip install --no-cache-dir --upgrade $PLUGIN_PKGS
 
 # Install fiduswriter package itself
@@ -144,6 +147,7 @@ install -D -m 644 fiduswriter/requirements.txt \
 # Create necessary directories
 mkdir -p %{buildroot}/var/lib/fiduswriter
 mkdir -p %{buildroot}/var/lib/fiduswriter/media
+mkdir -p %{buildroot}/var/lib/fiduswriter/app-data
 mkdir -p %{buildroot}/var/log/fiduswriter
 mkdir -p %{buildroot}/usr/share/fiduswriter
 
@@ -166,6 +170,7 @@ getent passwd fiduswriter >/dev/null || useradd -r -g fiduswriter -d /var/lib/fi
 # Set up directory permissions
 install -d -o fiduswriter -g fiduswriter -m 0750 /var/lib/fiduswriter
 install -d -o fiduswriter -g fiduswriter -m 0750 /var/lib/fiduswriter/media
+install -d -o fiduswriter -g fiduswriter -m 0750 /var/lib/fiduswriter/app-data
 install -d -o fiduswriter -g fiduswriter -m 0750 /var/log/fiduswriter
 install -d -o root -g root -m 0755 /etc/fiduswriter
 

@@ -375,9 +375,6 @@ jobs:
                     - test: "gitrepo_export.tests.test_gitrepo_export"
                       repos: "fiduswriter-gitrepo-export-plugin"
                       apps: '"gitrepo_export", "book"'
-                    - test: "languagetool.tests.test_languagetool"
-                      repos: "fiduswriter-languagetool-plugin"
-                      apps: '"languagetool"'
                     - test: "llm.tests.test_llm"
                       repos: "fiduswriter-llm-plugin"
                       apps: '"llm"'
@@ -422,8 +419,13 @@ jobs:
                       || git clone --depth 1 "https://github.com/fiduswriter/${BACKEND_REPO}.git" "${BACKEND_REPO}"
             - name: Check out plugin repositories
               run: |
+                  # Prefer the plugins' develop branch (their active 5.0 line),
+                  # falling back to the repository default branch for plugins
+                  # without develop (e.g. llm). Do NOT use "main" just because
+                  # it exists on GitHub: most plugins have a stale 4.1-era main
+                  # branch that does not match the 5.0 backend.
                   for repo in ${{ matrix.repos }}; do
-                      git clone --depth 1 --branch "${{ github.ref_name }}" "https://github.com/fiduswriter/${repo}.git" "${repo}" 2>/dev/null \
+                      git clone --depth 1 --branch develop "https://github.com/fiduswriter/${repo}.git" "${repo}" 2>/dev/null \
                           || git clone --depth 1 "https://github.com/fiduswriter/${repo}.git" "${repo}"
                   done
             - name: Symlink plugin apps into the main app

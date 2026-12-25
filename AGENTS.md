@@ -65,6 +65,11 @@ Notes:
   `languagetool` entries and `LT_PORT`/`LT_URL` settings in their
   `configuration.py`; snap upgrade migrations run from `src/migrations/` in
   `post-refresh` and `src/migrations/migrations/5.0.0/` removes those entries.
+- The snap also compiles the backend's `native/` Rust websocket crate in
+  `snapcraft.yaml` (`fiduswriter` `override-build`, using rustup stable because
+  Ubuntu 24.04's apt rustc predates edition 2024, and `PYO3_PYTHON` pointing at
+  the snap's Python 3.14) and replaces Aethonan's `_aethonan*.so` with it. This
+  is required for `aethonan._aethonan.configure` and the Rust WebSocket route.
 - Snap snapshots are built and published to the Snap Store by
   `.github/workflows/snap.yml`: amd64 and arm64 are built on GitHub runners.
   All pushed tags (including stable tags) are published to `edge` only;

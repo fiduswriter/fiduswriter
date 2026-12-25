@@ -53,4 +53,7 @@ removes the obsolete `languagetool` app and `LT_PORT`/`LT_URL` settings from
 
 Since 5.0.1 the snap bundles the 5.0 plugin releases and the `llm` plugin
 (migrations in `src/migrations/migrations/5.0.1/` enable `llm` and remove
-legacy `phplist` symlinks that shadow the packaged app).
+legacy `phplist` symlinks that shadow the packaged app). Since 5.0.2 the snap
+also builds and bundles the native Rust websocket route (`native/` in the
+backend repo) over Aethonan's extension module so collaborative editing uses
+the Rust WebSocket server.

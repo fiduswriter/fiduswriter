@@ -93,6 +93,30 @@ parts:
             export CRYPTOGRAPHY_DONT_BUILD_RUST=1
             craftctl default
             rm $CRAFT_PART_INSTALL/lib/python3.14/site-packages/fiduswriter/configuration-default.py
+
+            # Build the native Rust websocket route (fiduswriter-native) and
+            # install its extension over Aethonan's stock _aethonan .so so
+            # /ws/document/<id>/ is served natively in Rust instead of by the
+            # Django Channels Python consumer. PyPI's aethonan wheel does not
+            # ship the configure() entry point.
+            # Ubuntu 24.04's apt rustc (1.75) predates Rust edition 2024, so
+            # use a rustup stable toolchain kept inside the build directory.
+            # PYO3_PYTHON points at the snap's Python 3.14 so pyo3 generates
+            # configuration for Python 3.14 (not the build host's python3).
+            export RUSTUP_HOME="$CRAFT_PART_BUILD/.rustup"
+            export CARGO_HOME="$CRAFT_PART_BUILD/.cargo"
+            export PYO3_PYTHON="$CRAFT_STAGE/usr/bin/python3.14"
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o "$CRAFT_PART_BUILD/rustup-init.sh"
+            sh "$CRAFT_PART_BUILD/rustup-init.sh" -y --default-toolchain stable --profile minimal --no-modify-path
+            export PATH="$CARGO_HOME/bin:$PATH"
+            rustc --version
+            "$PYO3_PYTHON" --version
+            cargo build --release --locked --manifest-path "$CRAFT_PART_SRC/native/Cargo.toml" --target-dir "$CRAFT_PART_BUILD/native-target"
+            AETHONAN_DIR="$CRAFT_PART_INSTALL/lib/python3.14/site-packages/aethonan"
+            rm -f "$AETHONAN_DIR"/_aethonan*.so
+            cp "$CRAFT_PART_BUILD/native-target/release/libfiduswriter_native.so" "$AETHONAN_DIR/_aethonan.so.new"
+            strip --strip-unneeded "$AETHONAN_DIR/_aethonan.so.new"
+            mv -f "$AETHONAN_DIR/_aethonan.so.new" "$AETHONAN_DIR/_aethonan.so"
         override-pull: |
             craftctl default
             git apply $CRAFT_PROJECT_DIR/src/fiduswriter-patches/fiduswriter-set-defaults.patch
@@ -117,8 +141,9 @@ parts:
             - libjpeg-dev
             - gettext
             - libffi-dev
-            - rustc
-            - cargo
+            - curl
+            - ca-certificates
+            - pkg-config
             - libxslt-dev
             - libxml2-dev
         stage-packages:
@@ -301,6 +326,8 @@ apps:
         environment:
             PYTHONPATH: $SNAP/lib/python3.14/site-packages
             GUNICORN_CMD_ARGS: "--workers=$(( $(nproc) * 2 + 1 )) --timeout 120"
+            # Bound glibc malloc arenas for native Rust tokio/sqlx threads.
+            MALLOC_ARENA_MAX: "2" 
 
     manage:
         command: "bin/manage.py"

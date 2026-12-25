@@ -62,12 +62,12 @@ jobs:
               run: |
                   if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
                     echo "channels=${{ inputs.channels }}" >> "$GITHUB_OUTPUT"
-                  elif [[ "${GITHUB_REF_NAME}" =~ (alpha|beta|rc|RC|dev) ]]; then
-                    # Pre-release tags go to edge so stable users are not
-                    # upgraded to an alpha/beta/rc build.
-                    echo "channels=edge" >> "$GITHUB_OUTPUT"
                   else
-                    echo "channels=stable,candidate,beta" >> "$GITHUB_OUTPUT"
+                    # Every tag is published to edge first, including stable
+                    # releases. Stable builds are promoted to beta and then to
+                    # stable manually on Snapcraft once verified, so stable
+                    # users are never auto-upgraded to an unverified build.
+                    echo "channels=edge" >> "$GITHUB_OUTPUT"
                   fi
 
             - name: Upload snap artifact

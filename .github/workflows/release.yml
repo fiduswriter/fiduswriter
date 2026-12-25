@@ -1016,10 +1016,12 @@ jobs:
                       sudo snap install fiduswriter
                       ```
 
-                      Pre-release builds are published to the `edge` channel:
+                      Tagged builds are published to the `edge` channel first and promoted to
+                      `beta` and then `stable` after verification:
 
                       ```bash
                       sudo snap install fiduswriter --channel=edge
+                      sudo snap install fiduswriter --channel=beta
                       ```
 
                       ### System Packages

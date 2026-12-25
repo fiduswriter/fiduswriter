@@ -67,8 +67,9 @@ Notes:
   `post-refresh` and `src/migrations/migrations/5.0.0/` removes those entries.
 - Snap snapshots are built and published to the Snap Store by
   `.github/workflows/snap.yml`: amd64 and arm64 are built on GitHub runners.
-  Pre-release tags (`alpha`, `beta`, `rc`, `dev`) go to `edge`; stable tags go
-  to `stable,candidate,beta`. Publishing requires the
+  All pushed tags (including stable tags) are published to `edge` only;
+  stable releases are promoted manually on Snapcraft (`snapcraft release`)
+  to `beta` first and later to `stable` once verified. Publishing requires the
   `SNAPCRAFT_STORE_CREDENTIALS` repository secret (the output of
   `snapcraft export-login --snaps=fiduswriter --acls=package_access,package_push,package_update,package_release`).
 

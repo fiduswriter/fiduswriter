@@ -1,0 +1,76 @@
+Package: fiduswriter-server
+Version: 5.0.5-1
+Architecture: amd64
+Maintainer: Lund Info AB <mail@lundinfo.com>
+Installed-Size: 233680
+Depends: adduser, lsb-base, gettext, libmagic1, libjpeg62-turbo | libjpeg8, libssl3 | libssl1.1, libffi8 | libffi7, libbz2-1.0, libreadline8 | libreadline7, libsqlite3-0, libncurses6 | libncurses5, liblzma5, nodejs (>= 22) | fiduswriter-server-nodejs
+Recommends: nginx | apache2, postgresql | mysql-server | mariadb-server, python3-psycopg2 | python3-mysqlclient, languagetool, pandoc, git
+Homepage: https://www.fiduswriter.org
+Priority: optional
+Section: web
+Filename: pool/main/f/fiduswriter-server/fiduswriter-server_5.0.5-1_amd64.deb
+Size: 46874836
+SHA256: a18d1ee7be2a038180fd2e26a5b35c27ae1f88e8f91ec42c224cdf3e7299da95
+SHA1: 25d2f81fbfc8bdd041addc695955d7c4739e3ec0
+MD5sum: 9f6e392bdb07ab0aa0691a9dab8c3d10
+Description: Collaborative academic word processor (bundled)
+ Fidus Writer is an online collaborative editor especially made for academics
+ who need to use citations and/or formulas. The editor focuses on the content
+ rather than the layout, so that with the same text, you can later on publish
+ it in multiple ways: On a website, as a printed book, or as an ebook.
+ .
+ Features:
+  * Semantic word processing
+  * Real-time collaboration
+  * Citation management
+  * Formula support with LaTeX
+  * Multiple export formats (HTML, EPUB, LaTeX, DOCX)
+  * Template system
+  * Plugin architecture
+ .
+ This package includes Python compiled from source and all Python
+ dependencies bundled in a virtualenv at /opt/fiduswriter/, making it
+ self-contained and working on different versions of Ubuntu and Debian
+ without requiring a modern system Python.
+ .
+ Node.js (>= 22) is required for JavaScript transpilation. On systems
+ with a recent nodejs package, the system version is used. On older
+ distributions, the companion fiduswriter-server-nodejs package is
+ installed automatically to provide a bundled Node.js runtime.
+ .
+ This package includes all optional modules:
+  * fiduswriter-citation-api-import - Import citations from external APIs
+  * fiduswriter-languagetool - Grammar and spell checking
+  * fiduswriter-ojs - Open Journal Systems integration
+  * fiduswriter-pandoc - Additional export formats via Pandoc
+  * fiduswriter-phplist - PHPList newsletter integration
+  * fiduswriter-gitrepo-export - Export to Git repositories
+  * fiduswriter-payment-paddle - Paddle payment processing
+  * fiduswriter-website - Static website generation
+
+Package: fiduswriter-server-nodejs
+Source: fiduswriter-server
+Version: 5.0.5-1
+Architecture: amd64
+Maintainer: Lund Info AB <mail@lundinfo.com>
+Installed-Size: 137755
+Homepage: https://www.fiduswriter.org
+Priority: optional
+Section: web
+Filename: pool/main/f/fiduswriter-server/fiduswriter-server-nodejs_5.0.5-1_amd64.deb
+Size: 31466520
+SHA256: 5ef06ce9e0614d60cb5a25d68292c472e088dcf0c253b63506ecaef868658d99
+SHA1: 58ab22d36298c4936e145c319931c9bbc62d604c
+MD5sum: bd52b74064753a61319098a9d87a2a04
+Description: Bundled Node.js runtime for Fidus Writer
+ This package provides a bundled Node.js runtime (via nodejs-wheel)
+ for Fidus Writer on systems where the distribution's Node.js package
+ is too old (below version 22).
+ .
+ The main fiduswriter-server package prefers the system nodejs (>= 22)
+ if available. This package is only installed automatically on older
+ distributions that do not meet that requirement.
+ .
+ On systems with nodejs (>= 22) already installed, this package is
+ not needed and will not be installed.
+

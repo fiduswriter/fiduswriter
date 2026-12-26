@@ -1,0 +1,49 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Fidus Writer
+Label: Fidus Writer
+Suite: stable
+Codename: stable
+Version: 1.0
+Date: Sat, 26 Dec 2026 07:50:54 UTC
+Architectures: amd64 arm64
+Components: main
+Description: Fidus Writer APT repository
+MD5Sum:
+ 3bb56fce611e6d1febb14672c7d34209 3512 main/binary-amd64/Packages
+ dfedd09a9de064e18f433ec4a0b4888d 1639 main/binary-amd64/Packages.gz
+ ddbf96606d4feb912bc45430753f38ec 147 main/binary-amd64/Release
+ aa10b9bca61c3042744a459aaa4020c9 3512 main/binary-arm64/Packages
+ ca8ee1271f2619b99f4597dae68e2c90 1638 main/binary-arm64/Packages.gz
+ d14f450e2fbfb75fd33aced59fffcb51 147 main/binary-arm64/Release
+SHA1:
+ c43a5ed2ee1b96e66ba90f202c9e7a4d5de34104 3512 main/binary-amd64/Packages
+ 49543742307ce99e4a70d755e0853a561909d30f 1639 main/binary-amd64/Packages.gz
+ dea92890f1d01ee12a1f4b9a79f9304423437399 147 main/binary-amd64/Release
+ 9d48b50686035269b3453bb65826bd17fec59f24 3512 main/binary-arm64/Packages
+ de7fe25cb73c399dc2d92b695a9250f5fbe65ff5 1638 main/binary-arm64/Packages.gz
+ fa08bc790e113179256c6f4d603ad9964b070c22 147 main/binary-arm64/Release
+SHA256:
+ 38942cd5e4d0bdc04c1cdf3e42025c95d7fdef3a3118ba9d64e28fc4a42e997b 3512 main/binary-amd64/Packages
+ 0649dc44d5c8c9d8f7314376d661f25b286188495fade8b2f19c7d963e1c12d5 1639 main/binary-amd64/Packages.gz
+ 27cc0987f207e3394d2ecbd3f27ad9a963b57fd249572caab75fa816d358009f 147 main/binary-amd64/Release
+ 4fe0a54c4929d7b42bfed1ef48ee75bd04d7c9bd557cec91db3dff05a898a012 3512 main/binary-arm64/Packages
+ 76221fb605cd43edab8296c0b81df82c6abf2833d1e8f739d8626b9d12957852 1638 main/binary-arm64/Packages.gz
+ e329cf31c76f5a409e63cd245f376851d63a575bb7da89eff0d9d1294fe5f6f3 147 main/binary-arm64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEp5WCJZ6F+hXWrymcaFw0zeeBM50FAmsvcd4ACgkQaFw0zeeB
+M50Nwg/+LbWOifT8icbKGJRknUq8ZrbxysA/ULfFIL9ZCbHBG+3i+rUsmMbI70R3
+zPeYFCMRDaE+fqK+V5JqU/pauEqqqHmed8/wG1Brt88QwD+7yb7z2TswYVB5/W3U
+3uMDC1a0pGW0f9Bob6yt1kOvy8dQVZtO7BN1s608W12EvZXydbza/TkhUv/WGG1V
+bMGwrzhoI0bD5wlb2hEqb/9xyH6Y9J/K7yFanDgS5vxLDPxk4ImYTcUZugiJSPWD
+v4nGN5ZPq2EjfdV1zHMlW1X8yL3ro/xXf7gM+rcvY0bfnAfNHMIK5tmBQ51WuQkS
+c687zpLpC6IVazdKzfKOM6rgzOGt+E3ONDuJ8kh21K5jlx0BPgSimmux3BMPBYi5
+cUfCKQFwPBI1p/jaH/geg4hbcX9CSHo8Xt3KWzrUu17BOR1RITbh9M5oWXDTBNCX
+drhj0b6KYPRs+PJsHI6V8LanFuGciVEk22fbtl/UG08A4Ya/Kohj7phSLtoswGXD
+YCvZjCEhx23JqNr1wvI6qdaL76SHkGo8heIdLx8Ev7WxCXE0kcdViUIwVmV+ho03
+lZ1cHOzHzKFe3PXxokNhaxA0B2zB/WGSQVuAICFeQdgIJiHYVOgCUGxW4JV+UFjt
+S1dJ44pSSMl2oO2mJrle51sV+2/6BAFANCul38ZsOhLgvBUekA4=
+=kSr0
+-----END PGP SIGNATURE-----

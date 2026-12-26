@@ -95,10 +95,14 @@ server {
         # WebSocket support
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
+        proxy_set_header Connection $connection_upgrade;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
     }
 }
 ```
+
+Define `map $http_upgrade $connection_upgrade { default upgrade; '' close; }` in the `http` context so plain HTTP requests do not send `Connection: upgrade` to the backend. The long `proxy_read_timeout` prevents nginx's 60s default idle timeout from disconnecting idle WebSockets before the client's 60s heartbeat ping.
 
 Note: Session stickiness (ip_hash) is **not required**. Fidus Writer redirects clients to the correct server automatically.
 

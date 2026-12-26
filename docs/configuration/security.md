@@ -290,6 +290,11 @@ server {
 #### Complete Example with HTTPS
 
 ```nginx
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    '' close;
+}
+
 server {
     listen 80;
     server_name yourdomain.com;
@@ -324,7 +329,11 @@ server {
         # WebSocket support
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
+        proxy_set_header Connection $connection_upgrade;
+        # Keep WebSockets open beyond nginx's 60s default idle timeout
+        # (clients heartbeat at 60s intervals).
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
         
         client_max_body_size 8M;
     }
